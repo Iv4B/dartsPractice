@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101812">
+  <title>Darts Practice</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Darts Practice</h1>
+      <button id="lock" hidden>Lock history</button>
+    </header>
+    <nav aria-label="Practice mode">
+      <button id="scoring" aria-pressed="true">Scoring</button>
+      <button id="finishing" aria-pressed="false">Finishing</button>
+    </nav>
+    <section class="card" aria-labelledby="game-title">
+      <h2 id="game-title"></h2>
+      <p id="rules"></p>
+      <div id="game">
+        <p id="progress"></p>
+        <div class="scoreboard">
+          <div><span id="target-label"></span><strong id="target"></strong></div>
+          <div><span id="metric-label"></span><strong id="metric"></strong></div>
+        </div>
+        <p id="feedback" role="status"></p>
+        <details id="hint" hidden><summary>Show a checkout route</summary><p id="route"></p></details>
+        <p id="visit" aria-live="polite"></p>
+        <fieldset id="entry">
+          <legend>Record each dart</legend>
+          <div class="rings" id="rings" aria-label="Ring"></div>
+          <div class="board" id="board" aria-label="Segment"></div>
+          <div class="extras" id="extras"></div>
+        </fieldset>
+        <div class="actions">
+          <button id="undo">Undo dart</button>
+          <button id="save" class="primary">Record visit</button>
+        </div>
+      </div>
+      <button id="restart" hidden class="primary">Play again</button>
+    </section>
+    <section class="card" aria-labelledby="history-title">
+      <h2 id="history-title">Result history</h2>
+      <p id="history-summary"></p>
+      <ol id="history"></ol>
+      <button id="export">Export JSON</button>
+      <details id="protect">
+        <summary>Protect history with a passphrase</summary>
+        <p>Protects results saved in this browser. Keep your passphrase safe and export a backup when needed.</p>
+        <form id="setup">
+          <label>New passphrase <input id="new-password" type="password" minlength="12" autocomplete="new-password" required></label>
+          <label>Confirm passphrase <input id="confirm-password" type="password" minlength="12" autocomplete="new-password" required></label>
+          <button class="primary">Protect history</button>
+        </form>
+      </details>
+      <form id="unlock" hidden>
+        <label>History passphrase <input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary">Unlock history</button>
+      </form>
+      <p id="storage-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

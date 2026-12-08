@@ -15,7 +15,8 @@
       <button id="lock" hidden>Lock history</button>
     </header>
     <nav aria-label="Practice mode">
-      <button id="scoring" aria-pressed="true">Scoring</button>
+      <button id="random" aria-pressed="true">Random</button>
+      <button id="scoring" aria-pressed="false">Scoring</button>
       <button id="finishing" aria-pressed="false">Finishing</button>
     </nav>
     <section class="card" aria-labelledby="game-title">
@@ -25,7 +26,7 @@
         <p id="progress"></p>
         <div class="scoreboard">
           <div><span id="target-label"></span><strong id="target"></strong></div>
-          <div><span id="metric-label"></span><strong id="metric"></strong></div>
+          <div id="metric-box"><span id="metric-label"></span><strong id="metric"></strong></div>
         </div>
         <p id="feedback" role="status"></p>
         <details id="hint" hidden><summary>Show a checkout route</summary><p id="route"></p></details>
@@ -41,7 +42,28 @@
           <button id="save" class="primary">Record visit</button>
         </div>
       </div>
+      <form id="random-entry">
+        <label>Darts used <input id="dart-count" type="number" min="1" step="1" inputmode="numeric" required></label>
+        <button class="primary">Record checkout</button>
+      </form>
       <button id="restart" hidden class="primary">Play again</button>
+    </section>
+    <section id="checkout-progress" class="card" aria-labelledby="checkout-progress-title">
+      <h2 id="checkout-progress-title">Checkout progress</h2>
+      <label class="range-label">Checkout range
+        <select id="checkout-range">
+          <option value="0">0–40</option>
+          <option value="1">41–80</option>
+          <option value="2">81–120</option>
+          <option value="3">121–170</option>
+        </select>
+      </label>
+      <p id="chart-summary" aria-live="polite"></p>
+      <canvas id="checkout-chart" role="img" aria-label="Darts used by checkout, oldest to newest"></canvas>
+      <details id="chart-data">
+        <summary>View chart data</summary>
+        <ol id="chart-attempts"></ol>
+      </details>
     </section>
     <section class="card" aria-labelledby="history-title">
       <h2 id="history-title">Result history</h2>
